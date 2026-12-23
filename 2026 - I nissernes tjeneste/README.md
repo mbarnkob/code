@@ -5,12 +5,14 @@ Herunder findes forskellige analyser af samlekortene udgivet ifm. I nissernes tj
 ## Info om data
 
 Alle data om kort er før byt.
-Kortene er indsamlet i Odense. 
+Kortene er indsamlet i Odense.
 
-## Analyse #1 - 22 december - Sandsynlighed for kort per symbol
+## Analyse #1 - Sandsynlighed for kort per symbol
 
 Data:
+
 Kode:
 
 ### Resulter
+
 
