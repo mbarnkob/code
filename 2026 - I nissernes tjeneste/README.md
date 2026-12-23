@@ -16,7 +16,7 @@ R Kode: [kode-analyse-1-ver1.R](kode-analyse-1-ver1.R)
 
 ### Resulter
 
-![Sammenligning af samlekort i 2025 og 2026](Analyse-1-Fig1.png "Sammenligning af julesamlekort fra 2025 og 2026")
+![Sammenligning af samlekort i 2025 og 2026](Analyse-1-Fig1-v2.png "Sammenligning af julesamlekort fra 2025 og 2026")
 
 
 
