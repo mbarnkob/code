@@ -9,10 +9,15 @@ Kortene er indsamlet i Odense.
 
 ## Analyse #1 - Sandsynlighed for kort per symbol
 
-Data:
+Data:   [2025_kort_11dec.csv](2025_kort_11dec.csv)
+        [2026_kort_22dec.csv](2026_kort_22dec.csv)
 
-Kode:
+R Kode: [kode-analyse-1-ver1.R](kode-analyse-1-ver1.R)
 
 ### Resulter
+
+![Sammenligning af samlekort i 2025 og 2026](Analyse-1-Fig1.png "Sammenligning af julesamlekort fra 2025 og 2026")
+
+
 
 
