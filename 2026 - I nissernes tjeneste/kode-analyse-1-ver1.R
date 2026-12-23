@@ -89,6 +89,10 @@ df_opsummering <- bind_rows(
 
 df_opsummering
 
+df_total <- df_opsummering %>%
+  group_by(Aar) %>%
+  summarise(Total = sum(Antal))
+
 ## 3) Visualisering af data
 
 pos <- position_jitter(width = 0.3, seed = 2)
@@ -116,6 +120,8 @@ plot_2026_sandsyn <- ggplot(df_2026, aes(
     color = "Antal symboler"
   )
 
+plot_2026_sandsyn
+
 plot_2025_sandsyn <- ggplot(df_2025, aes(
   x = factor(Antal_symboler),
   y = frequency,
@@ -139,6 +145,17 @@ plot_2025_sandsyn <- ggplot(df_2025, aes(
     color = "Antal symboler"
   )
 
+plot_2025_sandsyn
+
+
+plot_totalkort <- ggplot(df_total, aes(x = Aar, y = Total, fill = factor(Aar))) +
+  geom_col(width = 0.6) +
+  geom_text(aes(label = Total), vjust = -0.4) +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.1))) +
+  labs(x = "År", y = "Antal", title = "Total antal kort", fill = "År")
+
+plot_totalkort
+
 
 plot_antal <- ggplot(df_opsummering,
                   aes(x = factor(Antal_symboler), y = Antal, fill = factor(Aar))) +
@@ -152,12 +169,14 @@ plot_antal <- ggplot(df_opsummering,
             position = position_dodge(width = 0.8),
             vjust = -0.4)
 
+plot_antal
+
 plot_procent <- ggplot(df_opsummering,
                     aes(x = factor(Antal_symboler), y = Procent, fill = factor(Aar))) +
   geom_col(position = position_dodge(width = 0.8), width = 0.8) +
   scale_y_continuous(labels = scales::label_percent(), limits = c(0, 0.6)) +
   labs(x = "Antal symboler på kort", 
-       y = "Andel",
+       y = "Procent",
        title = "Procent kort per symbol",
        fill = "År") +
   geom_text(aes(label = scales::percent(Procent, accuracy = 1)),
@@ -165,19 +184,18 @@ plot_procent <- ggplot(df_opsummering,
             vjust = -0.4,
             size = 3.5)
 
-
-#Se plots
-plot_2025_sandsyn
-plot_2026_sandsyn
-plot_antal
 plot_procent
 
+## 4) Sammensæt komplet figur
+
 #Brug af patchwork til at lave samlet figur
-top    <- (plot_2025_sandsyn | plot_2026_sandsyn) + 
-          plot_layout(guides = "collect") + 
+bottom <- (plot_2025_sandsyn | plot_2026_sandsyn) + 
+          plot_layout(guides = "collect", widths = c(1, 1)) + 
           scale_y_continuous(limits = c(0, 5))
-bottom <- (plot_antal | plot_procent) + 
-          plot_layout(guides = "collect")
+
+top <- (plot_totalkort | plot_antal | plot_procent) + 
+          plot_layout(guides = "collect", widths = c(1,2,2))  # 20%, 40%, 40%
+  
 
 Figur1 <- (top / bottom) +
   plot_annotation(tag_levels = "A")
